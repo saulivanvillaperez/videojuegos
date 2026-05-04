@@ -17,13 +17,22 @@ import org.springframework.stereotype.Service;
 @Service
 public class VideojuegoService {
     
-    private final VideojuegosRepository videojuegosRepository;
+    private final VideojuegosRepository videojuegoRepository;
 
     public VideojuegoService(VideojuegosRepository videojuegoRepository) {
-        this.videojuegosRepository = videojuegoRepository;
+        this.videojuegoRepository = videojuegoRepository;
     }
     
     public List<Videojuego> buscarDestacados(){
-        return videojuegosRepository.buscarTodos();
+        return videojuegoRepository.buscarTodos();
+    }
+    
+    /**
+     * Retorna una lista de videojuegos por id. del distribuidor
+     * @param distribuidorId
+     * @return 
+     */
+    public List<Videojuego> buscarPorDistribuidor(int distribuidorId){
+        return videojuegoRepository.buscarPorDistribuidor(distribuidorId);
     }
 }

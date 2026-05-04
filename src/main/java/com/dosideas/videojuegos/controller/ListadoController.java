@@ -17,17 +17,32 @@ import org.springframework.web.bind.annotation.RequestMapping;
  */
 @Controller
 public class ListadoController {
-
+    
     private final VideojuegoService videojuegoService;
 
     public ListadoController(VideojuegoService videojuegoService) {
         this.videojuegoService = videojuegoService;
-    }
-
+    }    
+    
     @RequestMapping("/")
-    public String listarVideojuegos(Model model) {
+    public String listarVideojuegos(Model model){
         List<Videojuego> destacados = videojuegoService.buscarDestacados();
+        
         model.addAttribute("videojuegos", destacados);
+        
+        return "listado.html";
+    }
+    
+    /**
+     * Retorna una lista de elementos según el distribuidor
+     * @param distribuidorId
+     * @param model
+     * @return 
+     */
+    @RequestMapping("/videojuegosPorDistribuidor")
+    public String listarVideojuegosPorDistribuidor(int distribuidorId, Model model){
+        List<Videojuego> juegos = videojuegoService.buscarPorDistribuidor(distribuidorId);
+        model.addAttribute("videojuegos", juegos);
         return "listado.html";
     }
 }
