@@ -24,6 +24,6 @@ public class VideojuegoService {
     }
     
     public List<Videojuego> buscarDestacados(){
-        return videojuegosRepository.findAll();
+        return videojuegosRepository.buscarTodos();
     }
 }
